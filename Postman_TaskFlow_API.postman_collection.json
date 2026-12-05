@@ -1,0 +1,1151 @@
+{
+  "info": {
+    "_postman_id": "b30e4a7a-1eb8-4e25-b8f7-4d0c3cbde82e",
+    "name": "TaskFlow API - Español",
+    "description": "Pruebas CRUD para las API REST de proyectos, sprints, tareas y personas desarrolladas con Django REST Framework.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "tareaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "proyectoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sprintId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personaLuisId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personaLuisEduardoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personaAnaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personaCarlosId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tareaUnoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tareaDosId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "apiUsername",
+      "value": "postman-test",
+      "type": "string"
+    },
+    {
+      "key": "apiPassword",
+      "value": "Qaz12345678.*",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{apiUsername}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{apiPassword}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Proyectos",
+      "item": [
+        {
+          "name": "Crear proyecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Proyecto Postman {{$guid}}\",\n  \"descripcion\": \"Proyecto creado desde la colección de pruebas\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/proyectos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El proyecto se crea (201)', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const proyecto = pm.response.json();",
+                  "pm.test('La respuesta contiene los campos del proyecto', function () {",
+                  "  pm.expect(proyecto).to.have.property('id');",
+                  "  pm.expect(proyecto.nombre).to.include('Proyecto Postman');",
+                  "  pm.expect(proyecto).to.have.property('descripcion');",
+                  "  pm.expect(proyecto.activo).to.eql(true);",
+                  "  pm.expect(proyecto).to.have.property('fecha_creacion');",
+                  "  pm.expect(proyecto).to.have.property('fecha_actualizacion');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('proyectoId', proyecto.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Listar proyectos",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/proyectos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La lista de proyectos responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test('La respuesta contiene la lista paginada', function () {",
+                  "  pm.expect(body.results).to.be.an('array');",
+                  "  pm.expect(body.results.some(item => String(item.id) === String(pm.collectionVariables.get('proyectoId')))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Consultar proyecto",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/proyectos/{{proyectoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El detalle del proyecto responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('El ID coincide con el proyecto creado', function () {",
+                  "  pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Actualizar proyecto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Proyecto Postman actualizado\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/proyectos/{{proyectoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El proyecto se actualiza (200)', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('El nombre actualizado se conserva', function () {",
+                  "  pm.expect(pm.response.json().nombre).to.eql('Proyecto Postman actualizado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Rechazar proyecto sin nombre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"   \"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/proyectos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Un nombre vacío se rechaza (400)', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json()).to.have.property('nombre');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sprints",
+      "item": [
+        {
+          "name": "Crear sprint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proyecto\": \"{{proyectoId}}\",\n  \"nombre\": \"Sprint Postman {{$guid}}\",\n  \"fecha_inicio\": \"2026-12-01\",\n  \"fecha_fin\": \"2026-12-14\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/sprints/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El sprint se crea (201)', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const sprint = pm.response.json();",
+                  "pm.test('El sprint queda asociado al proyecto indicado', function () {",
+                  "  pm.expect(String(sprint.proyecto)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "  pm.expect(sprint.nombre).to.include('Sprint Postman');",
+                  "  pm.expect(sprint.fecha_inicio).to.eql('2026-12-01');",
+                  "  pm.expect(sprint.fecha_fin).to.eql('2026-12-14');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('sprintId', sprint.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Listar sprints",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/sprints/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La lista de sprints responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.expect(pm.response.json().results).to.be.an('array');"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Filtrar sprints por proyecto",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/sprints/?proyecto={{proyectoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El filtro por proyecto responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const sprints = pm.response.json().results;",
+                  "pm.test('Todos los resultados pertenecen al proyecto solicitado', function () {",
+                  "  pm.expect(sprints).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(sprints.every(item => String(item.proyecto) === String(pm.collectionVariables.get('proyectoId')))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Buscar sprint por nombre de proyecto",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/sprints/?search=Proyecto%20Postman"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La búsqueda de sprints por proyecto responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const sprints = pm.response.json().results;",
+                  "pm.test('La búsqueda encuentra el sprint asociado al proyecto', function () {",
+                  "  pm.expect(sprints.some(item => String(item.id) === String(pm.collectionVariables.get('sprintId')))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Consultar sprint",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/sprints/{{sprintId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El detalle del sprint responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('El sprint conserva su proyecto', function () {",
+                  "  pm.expect(String(pm.response.json().proyecto)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Actualizar sprint",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sprint Postman actualizado\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/sprints/{{sprintId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El sprint se actualiza (200)', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('El nombre actualizado se conserva', function () {",
+                  "  pm.expect(pm.response.json().nombre).to.eql('Sprint Postman actualizado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Rechazar fechas inválidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proyecto\": \"{{proyectoId}}\",\n  \"nombre\": \"Sprint inválido\",\n  \"fecha_inicio\": \"2026-12-15\",\n  \"fecha_fin\": \"2026-12-14\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/sprints/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La fecha fin anterior al inicio se rechaza (400)', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json()).to.have.property('fecha_fin');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "No eliminar proyecto con sprints",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/proyectos/{{proyectoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El proyecto con sprints devuelve 409 Conflict', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().detail).to.include('sprints asociados');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Estadisticas",
+      "item": [
+        {
+          "name": "Obtener estadísticas de tareas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/tareas/estadisticas/"
+          },
+          "description": "Devuelve totales generales y conteos por estado y prioridad.",
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Personas",
+      "item": [
+        {
+          "name": "Crear Luis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/personas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const persona = pm.response.json();",
+                  "  pm.collectionVariables.set('personaId', persona.id);",
+                  "  pm.collectionVariables.set('personaLuisId', persona.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Crear Luis Eduardo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Eduardo\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/personas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('personaLuisEduardoId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Crear Ana",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/personas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('personaAnaId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Crear Carlos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Carlos\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/personas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('personaCarlosId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Listar personas",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/"
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar persona",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El detalle de la persona responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('personaId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tareas",
+      "item": [
+        {
+          "name": "Importar tarea 1 - Actualizar modulo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-1-{{$guid}}\",\n  \"titulo\": \"Actualizar módulo de tareas\",\n  \"alcance\": \"Agregar persistencia y validaciones\",\n  \"prioridad\": \"alta\",\n  \"estado\": \"en_progreso\",\n  \"sprint\": \"{{sprintId}}\",\n  \"fecha_inicio\": \"2026-12-02\",\n  \"fecha_entrega\": \"2026-12-12\",\n  \"responsable\": \"{{personaLuisId}}\",\n  \"categoria\": \"Desarrollo\",\n  \"autor\": \"{{personaAnaId}}\",\n  \"area\": \"Tecnología\",\n  \"completada\": false\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/tareas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea se crea (201)', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  const tarea = pm.response.json();",
+                  "  pm.collectionVariables.set('tareaUnoId', tarea.id);",
+                  "  pm.test('La tarea queda asociada al sprint y proyecto de prueba', function () {",
+                  "    pm.expect(String(tarea.sprint)).to.eql(String(pm.collectionVariables.get('sprintId')));",
+                  "    pm.expect(String(tarea.proyecto_id)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "  });",
+                  "  pm.test('La tarea usa Luis como responsable', function () {",
+                  "    pm.expect(tarea.responsable_nombre).to.eql('Luis');",
+                  "  });",
+                  "  pm.test('La tarea usa Ana como autora', function () {",
+                  "    pm.expect(tarea.autor_nombre).to.eql('Ana');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Importar tarea 2 - Disenar pantalla principal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-2-{{$guid}}\",\n  \"titulo\": \"Diseñar pantalla principal\",\n  \"alcance\": \"Crear una interfaz clara para gestionar tareas\",\n  \"prioridad\": \"media\",\n  \"estado\": \"pendiente\",\n  \"sprint\": \"{{sprintId}}\",\n  \"fecha_inicio\": \"2026-12-03\",\n  \"fecha_entrega\": \"2026-12-13\",\n  \"responsable\": \"{{personaLuisEduardoId}}\",\n  \"categoria\": \"Diseño\",\n  \"autor\": \"{{personaCarlosId}}\",\n  \"area\": \"Experiencia de usuario\",\n  \"completada\": false\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/tareas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea se crea (201)', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  const tarea = pm.response.json();",
+                  "  pm.collectionVariables.set('tareaDosId', tarea.id);",
+                  "  pm.test('La tarea queda asociada al sprint y proyecto de prueba', function () {",
+                  "    pm.expect(String(tarea.sprint)).to.eql(String(pm.collectionVariables.get('sprintId')));",
+                  "    pm.expect(String(tarea.proyecto_id)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "  });",
+                  "  pm.test('La tarea usa Luis Eduardo como responsable', function () {",
+                  "    pm.expect(tarea.responsable_nombre).to.eql('Luis Eduardo');",
+                  "  });",
+                  "  pm.test('La tarea usa Carlos como autor', function () {",
+                  "    pm.expect(tarea.autor_nombre).to.eql('Carlos');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Rechazar eliminación de persona con tareas",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaLuisId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La persona con tareas no se elimina (409)', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().detail).to.include('tareas asociadas');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Listar tareas",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La lista de tareas responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().results).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Rechazar tarea nueva sin sprint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-NO-SPRINT-{{$guid}}\",\n  \"titulo\": \"Debe requerir sprint\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/tareas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea sin sprint se rechaza (400)', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json()).to.have.property('sprint');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Filtrar tareas pendientes",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/?completada=false"
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar tareas por sprint",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/?sprint={{sprintId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El filtro por sprint responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const tareas = pm.response.json().results;",
+                  "pm.test('Todas las tareas filtradas tienen el sprint solicitado', function () {",
+                  "  pm.expect(tareas).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(tareas.every(item => String(item.sprint) === String(pm.collectionVariables.get('sprintId')))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Buscar tareas",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/?search=tareas"
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar tarea",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/{{tareaUnoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El detalle de la tarea responde 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('El detalle conserva sprint y proyecto', function () {",
+                  "  pm.expect(String(pm.response.json().sprint)).to.eql(String(pm.collectionVariables.get('sprintId')));",
+                  "  pm.expect(String(pm.response.json().proyecto_id)).to.eql(String(pm.collectionVariables.get('proyectoId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Actualizar parcialmente una tarea",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"completada\",\n  \"completada\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/tareas/{{tareaUnoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea se actualiza parcialmente (200)', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(String(pm.response.json().sprint)).to.eql(String(pm.collectionVariables.get('sprintId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Reemplazar una tarea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-REPLACE-{{$guid}}\",\n  \"titulo\": \"Actualizar módulo de tareas\",\n  \"alcance\": \"Agregar persistencia y validaciones\",\n  \"prioridad\": \"alta\",\n  \"estado\": \"completada\",\n  \"sprint\": \"{{sprintId}}\",\n  \"fecha_inicio\": \"2026-12-02\",\n  \"fecha_entrega\": \"2026-12-12\",\n  \"responsable\": \"{{personaId}}\",\n  \"categoria\": \"Desarrollo\",\n  \"autor\": \"{{personaId}}\",\n  \"area\": \"Tecnología\",\n  \"completada\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/tareas/{{tareaUnoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea se reemplaza (200) y conserva el sprint', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(String(pm.response.json().sprint)).to.eql(String(pm.collectionVariables.get('sprintId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar tarea",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/{{tareaUnoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La tarea de prueba se elimina (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Limpieza",
+      "item": [
+        {
+          "name": "Eliminar segunda tarea de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/tareas/{{tareaDosId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('La segunda tarea de prueba se elimina (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar persona Luis",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaLuisId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Luis se elimina después de sus tareas (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar persona Luis Eduardo",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaLuisEduardoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Luis Eduardo se elimina después de sus tareas (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar persona Ana",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaAnaId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Ana se elimina después de sus tareas (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar persona Carlos",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/personas/{{personaCarlosId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Carlos se elimina después de sus tareas (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar sprint de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/sprints/{{sprintId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El sprint se elimina después de sus tareas (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Eliminar proyecto de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/proyectos/{{proyectoId}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('El proyecto se elimina luego de su sprint (204)', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{% extends "api/base.html" %}
+
+{% block title %}Tarea | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="alert alert-danger d-none" role="alert" data-api-error></div>
+<div data-api-detail
+     data-api-resource="{{ api_resource }}"
+     data-api-id="{{ api_record_id }}"></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Entornos virtuales
+env/
+.venv/
+venv/
+
+# Base de datos local
+db.sqlite3
+
+# Archivos generados
+__pycache__/
+*.pyc
+*.pyo
+staticfiles/
+.pytest_cache/
+
+# Logs
+*.log
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secretos locales
+.env
+.env.docker

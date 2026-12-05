@@ -1,0 +1,238 @@
+:root {
+    --taskflow-ink: #17263f;
+    --taskflow-muted: #65748b;
+    --taskflow-border: #e2e8f0;
+    --taskflow-blue: #2563eb;
+    --taskflow-blue-dark: #1d4ed8;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--taskflow-ink);
+    background: linear-gradient(180deg, #f8faff 0%, #f1f5fb 100%);
+}
+
+main {
+    min-height: calc(100vh - 140px);
+}
+
+.container.py-4 {
+    padding-top: 2rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+.navbar {
+    min-height: 64px;
+    background: linear-gradient(110deg, #17263f, #253f66);
+    box-shadow: 0 4px 18px rgb(23 38 63 / 16%);
+}
+
+.navbar-brand {
+    letter-spacing: -0.03em;
+}
+
+.navbar .nav-link {
+    margin-inline: 0.15rem;
+    padding-inline: 0.8rem;
+    border-radius: 0.6rem;
+    color: rgb(255 255 255 / 76%);
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff;
+    background: rgb(255 255 255 / 12%);
+}
+
+.navbar-text {
+    font-weight: 600;
+}
+
+.page-header {
+    margin-bottom: 1.65rem !important;
+}
+
+.page-header h1 {
+    color: var(--taskflow-ink);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.page-header p {
+    color: var(--taskflow-muted) !important;
+}
+
+.btn {
+    border-radius: 0.65rem;
+    font-weight: 600;
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    border-color: var(--taskflow-blue);
+    background: var(--taskflow-blue);
+    box-shadow: 0 4px 10px rgb(37 99 235 / 18%);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    border-color: var(--taskflow-blue-dark);
+    background: var(--taskflow-blue-dark);
+    box-shadow: 0 6px 14px rgb(37 99 235 / 24%);
+}
+
+.btn-outline-primary {
+    color: var(--taskflow-blue);
+    border-color: #b9cdfa;
+}
+
+.btn-outline-primary:hover {
+    border-color: var(--taskflow-blue);
+    background: var(--taskflow-blue);
+}
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    border-color: #d7e0ed;
+    border-radius: 0.65rem;
+    color: var(--taskflow-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #8db1fb;
+    box-shadow: 0 0 0 0.22rem rgb(37 99 235 / 13%);
+}
+
+.filter-panel {
+    align-items: center;
+    margin: 0 0 1rem !important;
+    padding: 0.85rem;
+    border: 1px solid var(--taskflow-border);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 82%);
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid var(--taskflow-border);
+    border-radius: 0.9rem;
+    box-shadow: 0 8px 24px rgb(23 38 63 / 5%) !important;
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    border-bottom-color: var(--taskflow-border);
+}
+
+.data-table-card {
+    background: #fff;
+}
+
+.table {
+    --bs-table-hover-bg: #f5f8ff;
+    color: #26364d;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 1rem;
+}
+
+.table thead th {
+    color: #52627a;
+    background: #f7f9fc;
+    border-bottom: 1px solid var(--taskflow-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.table tbody td {
+    border-color: #edf1f6;
+}
+
+.table a:not(.btn) {
+    color: #2457b2;
+    text-decoration: none;
+}
+
+.table a:not(.btn):hover {
+    color: var(--taskflow-blue-dark);
+    text-decoration: underline;
+}
+
+.stat-card {
+    min-height: 120px;
+    background: linear-gradient(145deg, #fff, #f7faff);
+}
+
+.stat-card .display-6 {
+    color: var(--taskflow-ink);
+    font-weight: 700 !important;
+    letter-spacing: -0.04em;
+}
+
+.badge {
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.pagination {
+    gap: 0.3rem;
+}
+
+.page-link {
+    border-color: var(--taskflow-border);
+    border-radius: 0.55rem !important;
+    color: #37577f;
+}
+
+.page-link:hover {
+    color: var(--taskflow-blue-dark);
+    background: #eef4ff;
+}
+
+.breadcrumb {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--taskflow-border);
+    border-radius: 0.7rem;
+    background: rgb(255 255 255 / 80%);
+}
+
+footer {
+    color: var(--taskflow-muted) !important;
+}
+
+.description {
+    white-space: pre-line;
+}
+
+@media (max-width: 575.98px) {
+    .container.py-4 {
+        padding-top: 1.35rem !important;
+    }
+
+    .filter-panel {
+        padding: 0.7rem;
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

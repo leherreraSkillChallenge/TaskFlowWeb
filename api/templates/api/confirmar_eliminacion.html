@@ -1,0 +1,24 @@
+{% extends "api/base.html" %}
+
+{% block title %}{{ titulo_eliminacion }} | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 text-danger">{{ titulo_eliminacion }}</h1>
+                <p>¿Confirmas que deseas eliminar <strong data-api-delete-label>Cargando…</strong>?</p>
+                <p class="text-secondary">Esta acción no se puede deshacer. Si hay registros asociados, no se permitirá eliminarlo.</p>
+                <div class="alert alert-danger d-none" role="alert" data-api-error></div>
+                <form data-api-delete
+                      data-api-resource="{{ api_resource }}"
+                      data-api-id="{{ api_record_id }}">
+                    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+                    <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

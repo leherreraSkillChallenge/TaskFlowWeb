@@ -1,0 +1,12 @@
+.env
+.env.docker
+.git
+.gitignore
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.sqlite3
+env/
+staticfiles/
+.vscode/

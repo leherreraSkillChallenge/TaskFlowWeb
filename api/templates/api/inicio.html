@@ -1,0 +1,62 @@
+{% extends "api/base.html" %}
+
+{% block title %}Inicio | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="alert alert-danger d-none" role="alert" data-api-error></div>
+<div data-api-dashboard>
+    <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 mb-1">Panel de control</h1>
+            <p class="text-secondary mb-0">Resumen de proyectos y trabajo en TaskFlow.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" href="{% url 'web:proyecto_crear' %}">Nuevo proyecto</a>
+            <a class="btn btn-outline-primary" href="{% url 'web:tarea_lista' %}">Ver tareas</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body"><div class="text-secondary">Proyectos activos</div><div class="display-6 fw-semibold" data-stat="active-projects">—</div><div class="small text-secondary">de <span data-stat="total-projects">—</span> proyectos</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body"><div class="text-secondary">Sprints activos</div><div class="display-6 fw-semibold" data-stat="active-sprints">—</div><div class="small text-secondary">de <span data-stat="total-sprints">—</span> sprints</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body"><div class="text-secondary">Tareas pendientes</div><div class="display-6 fw-semibold" data-stat="pending-tasks">—</div><div class="small text-secondary"><span data-stat="total-tasks">—</span> tareas en total</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body"><div class="text-secondary">Tareas vencidas</div><div class="display-6 fw-semibold" data-stat="overdue-tasks">—</div><div class="small text-secondary"><span data-stat="completed-tasks">—</span> completadas</div></div></div></div>
+    </div>
+
+    <div class="row g-4">
+        <section class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">Proyectos</h2>
+                    <a href="{% url 'web:proyecto_lista' %}" class="small">Ver todos</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light"><tr><th>Proyecto</th><th>Estado</th><th>Sprints</th><th>Tareas</th></tr></thead>
+                        <tbody data-dashboard-projects><tr><td colspan="4" class="text-center text-secondary py-4">Cargando proyectos…</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white"><h2 class="h5 mb-0">Sprints recientes</h2></div>
+                <div class="list-group list-group-flush" data-dashboard-sprints><div class="list-group-item text-secondary">Cargando sprints…</div></div>
+            </div>
+        </section>
+    </div>
+
+    <section class="card shadow-sm mt-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h2 class="h5 mb-0">Tareas recientes</h2>
+            <a href="{% url 'web:tarea_lista' %}" class="small">Ver todas</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Código</th><th>Tarea</th><th>Proyecto / Sprint</th><th>Estado</th><th>Entrega</th></tr></thead>
+                <tbody data-dashboard-tasks><tr><td colspan="5" class="text-center text-secondary py-4">Cargando tareas…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
