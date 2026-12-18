@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama entidad-relación de TaskFlow</title>
+  <desc id="description">Diagrama con las entidades Proyecto, Sprint, Tarea y Persona, y sus claves y relaciones.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#18324a" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#627d98"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #102a43; }
+      .subtitle { font: 16px 'Segoe UI', Arial, sans-serif; fill: #627d98; }
+      .entity { fill: #fff; stroke: #d9e2ec; stroke-width: 1.5; filter: url(#shadow); }
+      .entity-head { fill: #123b5d; }
+      .entity-name { font: 700 21px 'Segoe UI', Arial, sans-serif; fill: #fff; }
+      .field { font: 15px 'Segoe UI', Arial, sans-serif; fill: #243b53; }
+      .type { font: 13px 'Segoe UI', Arial, sans-serif; fill: #829ab1; }
+      .tag { font: 700 10px 'Segoe UI', Arial, sans-serif; fill: #fff; }
+      .relation { fill: none; stroke: #627d98; stroke-width: 2.5; marker-end: url(#arrow); }
+      .cardinality { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #334e68; }
+      .rel-label { font: 13px 'Segoe UI', Arial, sans-serif; fill: #486581; }
+      .legend { font: 13px 'Segoe UI', Arial, sans-serif; fill: #486581; }
+      .divider { stroke: #e6edf3; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1120" fill="#f5f8fb"/>
+  <text x="800" y="58" text-anchor="middle" class="title">Modelo entidad-relación · TaskFlow</text>
+  <text x="800" y="88" text-anchor="middle" class="subtitle">Tablas principales y relaciones definidas en los modelos Django</text>
+
+  <!-- Proyecto -->
+  <g>
+    <rect x="90" y="165" width="500" height="250" rx="14" class="entity"/>
+    <path d="M104 165 H576 Q590 165 590 179 V215 H90 V179 Q90 165 104 165 Z" class="entity-head"/>
+    <text x="118" y="198" class="entity-name">Proyecto</text>
+    <line x1="90" y1="255" x2="590" y2="255" class="divider"/>
+    <rect x="112" y="228" width="35" height="18" rx="4" fill="#147d64"/><text x="129.5" y="241" text-anchor="middle" class="tag">PK</text>
+    <text x="160" y="242" class="field">id</text><text x="550" y="242" text-anchor="end" class="type">BigAutoField</text>
+    <text x="118" y="286" class="field">nombre</text><text x="550" y="286" text-anchor="end" class="type">CharField</text>
+    <text x="118" y="319" class="field">descripcion</text><text x="550" y="319" text-anchor="end" class="type">TextField</text>
+    <text x="118" y="352" class="field">activo</text><text x="550" y="352" text-anchor="end" class="type">BooleanField</text>
+    <text x="118" y="385" class="field">fecha_creacion · fecha_actualizacion</text><text x="550" y="385" text-anchor="end" class="type">DateTimeField</text>
+  </g>
+
+  <!-- Sprint -->
+  <g>
+    <rect x="1010" y="165" width="500" height="283" rx="14" class="entity"/>
+    <path d="M1024 165 H1496 Q1510 165 1510 179 V215 H1010 V179 Q1010 165 1024 165 Z" class="entity-head"/>
+    <text x="1038" y="198" class="entity-name">Sprint</text>
+    <line x1="1010" y1="255" x2="1510" y2="255" class="divider"/>
+    <rect x="1032" y="228" width="35" height="18" rx="4" fill="#147d64"/><text x="1049.5" y="241" text-anchor="middle" class="tag">PK</text>
+    <text x="1080" y="242" class="field">id</text><text x="1470" y="242" text-anchor="end" class="type">BigAutoField</text>
+    <rect x="1032" y="264" width="35" height="18" rx="4" fill="#277da1"/><text x="1049.5" y="277" text-anchor="middle" class="tag">FK</text>
+    <text x="1080" y="278" class="field">proyecto_id</text><text x="1470" y="278" text-anchor="end" class="type">ForeignKey</text>
+    <text x="1038" y="314" class="field">nombre</text><text x="1470" y="314" text-anchor="end" class="type">CharField</text>
+    <text x="1038" y="347" class="field">fecha_inicio · fecha_fin</text><text x="1470" y="347" text-anchor="end" class="type">DateField</text>
+    <text x="1038" y="380" class="field">activo</text><text x="1470" y="380" text-anchor="end" class="type">BooleanField</text>
+    <text x="1038" y="413" class="field">fecha_creacion · fecha_actualizacion</text><text x="1470" y="413" text-anchor="end" class="type">DateTimeField</text>
+  </g>
+
+  <!-- Persona -->
+  <g>
+    <rect x="90" y="670" width="500" height="213" rx="14" class="entity"/>
+    <path d="M104 670 H576 Q590 670 590 684 V720 H90 V684 Q90 670 104 670 Z" class="entity-head"/>
+    <text x="118" y="703" class="entity-name">Persona</text>
+    <line x1="90" y1="760" x2="590" y2="760" class="divider"/>
+    <rect x="112" y="733" width="35" height="18" rx="4" fill="#147d64"/><text x="129.5" y="746" text-anchor="middle" class="tag">PK</text>
+    <text x="160" y="747" class="field">id</text><text x="550" y="747" text-anchor="end" class="type">BigAutoField</text>
+    <text x="118" y="791" class="field">nombre</text><text x="550" y="791" text-anchor="end" class="type">CharField</text>
+    <text x="118" y="824" class="field">correo · único y opcional</text><text x="550" y="824" text-anchor="end" class="type">EmailField</text>
+    <text x="118" y="857" class="field">activo</text><text x="550" y="857" text-anchor="end" class="type">BooleanField</text>
+  </g>
+
+  <!-- Tarea -->
+  <g>
+    <rect x="1010" y="555" width="500" height="495" rx="14" class="entity"/>
+    <path d="M1024 555 H1496 Q1510 555 1510 569 V605 H1010 V569 Q1010 555 1024 555 Z" class="entity-head"/>
+    <text x="1038" y="588" class="entity-name">Tarea</text>
+    <line x1="1010" y1="645" x2="1510" y2="645" class="divider"/>
+    <rect x="1032" y="618" width="35" height="18" rx="4" fill="#147d64"/><text x="1049.5" y="631" text-anchor="middle" class="tag">PK</text>
+    <text x="1080" y="632" class="field">id</text><text x="1470" y="632" text-anchor="end" class="type">BigAutoField</text>
+    <text x="1038" y="674" class="field">codigo · único</text><text x="1470" y="674" text-anchor="end" class="type">CharField</text>
+    <text x="1038" y="707" class="field">titulo</text><text x="1470" y="707" text-anchor="end" class="type">CharField</text>
+    <text x="1038" y="740" class="field">alcance</text><text x="1470" y="740" text-anchor="end" class="type">TextField</text>
+    <text x="1038" y="773" class="field">prioridad · estado</text><text x="1470" y="773" text-anchor="end" class="type">CharField</text>
+    <rect x="1032" y="783" width="35" height="18" rx="4" fill="#277da1"/><text x="1049.5" y="796" text-anchor="middle" class="tag">FK</text>
+    <text x="1080" y="797" class="field">sprint_id · requerido</text><text x="1470" y="797" text-anchor="end" class="type">ForeignKey</text>
+    <text x="1038" y="839" class="field">fecha_inicio · fecha_entrega</text><text x="1470" y="839" text-anchor="end" class="type">DateField</text>
+    <rect x="1032" y="849" width="35" height="18" rx="4" fill="#277da1"/><text x="1049.5" y="862" text-anchor="middle" class="tag">FK</text>
+    <text x="1080" y="863" class="field">responsable_id · opcional</text><text x="1470" y="863" text-anchor="end" class="type">ForeignKey</text>
+    <text x="1038" y="905" class="field">categoria · area</text><text x="1470" y="905" text-anchor="end" class="type">CharField</text>
+    <rect x="1032" y="915" width="35" height="18" rx="4" fill="#277da1"/><text x="1049.5" y="928" text-anchor="middle" class="tag">FK</text>
+    <text x="1080" y="929" class="field">autor_id · opcional</text><text x="1470" y="929" text-anchor="end" class="type">ForeignKey</text>
+    <text x="1038" y="971" class="field">completada</text><text x="1470" y="971" text-anchor="end" class="type">BooleanField</text>
+    <text x="1038" y="1004" class="field">fecha_creacion · fecha_actualizacion</text><text x="1470" y="1004" text-anchor="end" class="type">DateTimeField</text>
+  </g>
+
+  <!-- Relaciones -->
+  <path d="M590 285 H1010" class="relation"/>
+  <text x="610" y="274" class="cardinality">1</text>
+  <text x="976" y="274" class="cardinality">0..N</text>
+  <text x="800" y="263" text-anchor="middle" class="rel-label">contiene</text>
+
+  <path d="M1260 448 V555" class="relation"/>
+  <text x="1274" y="470" class="cardinality">1</text>
+  <text x="1274" y="541" class="cardinality">0..N</text>
+  <text x="1284" y="507" class="rel-label">incluye</text>
+
+  <path d="M590 770 C730 770 825 684 1010 684" class="relation"/>
+  <text x="608" y="755" class="cardinality">1</text>
+  <text x="978" y="672" class="cardinality">0..N</text>
+  <text x="790" y="702" text-anchor="middle" class="rel-label">responsable · 0..1 por tarea</text>
+
+  <path d="M590 824 C735 824 830 929 1010 929" class="relation"/>
+  <text x="608" y="812" class="cardinality">1</text>
+  <text x="978" y="918" class="cardinality">0..N</text>
+  <text x="798" y="888" text-anchor="middle" class="rel-label">autor · 0..1 por tarea</text>
+
+  <!-- Leyenda -->
+  <rect x="90" y="972" width="500" height="56" rx="10" fill="#eaf2f8"/>
+  <rect x="113" y="991" width="35" height="18" rx="4" fill="#147d64"/><text x="130.5" y="1004" text-anchor="middle" class="tag">PK</text>
+  <text x="158" y="1005" class="legend">Clave primaria</text>
+  <rect x="294" y="991" width="35" height="18" rx="4" fill="#277da1"/><text x="311.5" y="1004" text-anchor="middle" class="tag">FK</text>
+  <text x="339" y="1005" class="legend">Clave foránea</text>
+</svg>
